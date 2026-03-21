@@ -1,0 +1,244 @@
+@layer reset, base, layout, components, utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Montserrat:wght@500;700&display=swap');
+
+:root {
+    /*Primary colors*/
+    --green-500: hsl(158, 36%, 37%);
+    --green-700: hsl(158, 42%, 18%);
+
+    /*Neutral colors*/
+    --black: hsl(212, 21%, 14%);
+    --grey: hsl(228, 12%, 48%);
+    --cream: hsl(30, 38%, 92%);
+    --white: hsl(0, 0%, 100%);
+
+    /*Sizes*/
+    --size-10: 0.625rem;
+    --size-14: 0.875rem;
+    --size-18: 1.125rem;
+    --size-22: 1.375rem;
+    --size-32: 2rem;
+
+    /*Font colors*/
+    --font-color-primary: var(--grey);
+    --font-color-strong: var(--green-700);
+    --font-color-accent: var(--green-500);
+
+    
+    /*Font sizes*/
+    --font-size-sm: var(--size-10);
+    --font-size-base: var(--size-14);
+    --font-size-lg: var(--size-18);
+    --font-size-xl: var(--size-32);
+
+    /**/
+    --font-weight-regular: 500;
+    --font-weight-bold: 700;
+}
+
+@layer reset {
+    body {
+        line-height: 1.5;
+    }
+
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+        overflow-wrap: break-word;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        text-wrap: balance;
+        font-size: inherit;
+        font-weight: inherit;
+    }
+
+    button {
+        font: inherit;
+    }
+
+    ul {
+        list-style: none;
+    }
+
+}
+
+@layer base {
+    html {
+        font-size: 16px;
+    }
+    
+    body {
+        background-color: var(--cream);
+    }
+}
+
+@layer layout {
+    main {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: var(--size-10);
+    }
+}
+
+@layer components {
+    /*Card*/
+    .card {
+        max-width: 22em;
+        width: 100%;
+        font-family: Montserrat, sans-serif;
+        background-color: var(--white);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0px 0px 10px 0px #d4d7dd;
+    }
+
+    .card__media {
+        height: 16rem;
+    }
+
+    .card__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: bottom;
+    }
+
+    .card__content {
+        padding: var(--size-22);
+    }
+
+    @media screen and (min-width: 37.5em) {
+        .card {
+            max-width: 35rem;
+            display: flex;
+        }
+
+        .card__media {
+            height: auto;
+            width: 50%;
+        }
+
+        .card__content {
+            display: flex;
+            flex-direction: column;
+            width: 50%;
+        }
+    }
+
+    .card__subtitle {
+        letter-spacing: 0.2rem;
+    }
+
+    .card__title {
+        font-family: Fraunces, serif;
+        line-height: 1.1;
+    }
+
+    .card__prices {
+        display: flex;
+        align-items: center;
+        gap: var(--size-18);
+    }
+
+    .card__current-price {
+        font-family: Fraunces;
+    }
+
+    .card__old-price {
+        text-decoration-line: line-through;
+    }
+
+    .card__btn {
+        color: var(--white);
+        background-color: var(--green-500);
+        border: 0;
+        border-radius: 8px;
+        padding: var(--size-10);
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: var(--size-14);
+    }
+
+    .card__btn:hover {
+        background-color: var(--green-700);
+    }
+    
+    /*Attribution*/
+    .attribution {
+        font-size: 11px;
+        text-align: center;
+    }
+
+    .attribution a {
+        color: hsl(228, 45%, 44%);
+    }
+
+}
+
+
+@layer utilities {
+    .text-primary {
+        color: var(--font-color-primary);
+    }
+
+    .text-strong {
+        color: var(--font-color-strong);
+    }
+
+    .text-accent {
+        color: var(--font-color-accent);
+    }
+
+    .text-sm {
+        font-size: var(--font-size-sm);
+    }
+
+    .text-base {
+        font-size: var(--font-size-base);
+    }
+
+    .text-lg {
+        font-size: var(--font-size-lg);
+    }
+
+    .text-xl {
+        font-size: var(--font-size-xl);
+    }
+
+    .text-regular {
+        font-weight: var(--font-weight-regular);
+    }
+
+    .text-bold {
+        font-weight: var(--font-weight-bold);
+    }
+
+    .interspace > * + * {
+        margin-top: var(--size-14);
+    }
+
+    @media screen and (min-width: 37.5em) {
+        .interspace > * + * {
+            margin-top: auto;
+        }
+    }
+}
